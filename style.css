@@ -105,6 +105,7 @@ body {
 
 /* ---------- Words ---------- */
 #wordContainer {
+  position: relative; /* anchors words that are sliding out */
   --word-size: clamp(2.5rem, 11vw, 7rem);
   display: flex;
   flex-direction: column-reverse;
@@ -121,11 +122,17 @@ body {
   min-height: 0;
 }
 
-#wordContainer div:first-of-type {
+.word.current {
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 1rem 2rem;
   border-radius: 1rem;
+}
+
+@media (max-width: 760px) {
+  .word.current {
+    padding: 0.75rem 1rem; /* long names like "moonstone" must fit a small phone */
+  }
 }
 
 .word {
@@ -147,8 +154,17 @@ body {
 }
 
 .slideOut {
-  transform: translateY(40px);
+  transform: translateY(60px);
   opacity: 0;
+}
+
+/* A finished word drops away and fades while the next word glides into its place.
+   It is taken out of the layout, so it never blocks typing. */
+.word.leaving {
+  pointer-events: none;
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.25s ease-out;
 }
 
 .word span {
@@ -382,8 +398,11 @@ body {
 /* ---------- Options and buttons ---------- */
 .options {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  max-width: 100%;
+  gap: 0.25rem 0.75rem;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -391,6 +410,7 @@ body {
 .buttons,
 .optionButtons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   justify-content: center;
 }
@@ -443,6 +463,11 @@ button:focus-visible,
 .scoreRow:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* Keeps the row's space (no layout jump) while hiding it from view and from Tab */
+.options.placeholder {
+  visibility: hidden;
 }
 
 .hidden {

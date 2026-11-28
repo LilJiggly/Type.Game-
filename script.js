@@ -267,6 +267,8 @@ const bestElement = document.getElementById("best");
 const scoreContainer = document.getElementById("scoreContainer");
 const hintElement = document.getElementById("hint");
 const countOptions = document.getElementById("countOptions");
+const modeToggle = document.getElementById("modeToggle");
+const optionsPanel = document.getElementById("optionsPanel");
 const modeOptions = document.getElementById("modeOptions");
 const categoryOptions = document.getElementById("categoryOptions");
 const fontButton = document.getElementById("fontButton");
@@ -434,6 +436,8 @@ function prepareCurrentWord() {
 function startTimer() {
   startTime = Date.now();
   hintElement.classList.add("hintGone");
+  // collapse the options once the game is underway
+  if (!optionsPanel.hidden) toggleOptionsPanel();
   timerInterval = setInterval(() => {
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     timerElement.textContent = `Time: ${elapsed}s`;
@@ -654,11 +658,28 @@ function buildCategoryOptions() {
   });
 }
 
+// The compact summary shown while the options are collapsed
+function updateModeToggle() {
+  const categoryLabel = MODE_CONFIG[mode].categories.find(
+    (c) => c.value === categories[mode],
+  ).label;
+  const arrow = optionsPanel.hidden ? "▾" : "▴";
+  modeToggle.textContent =
+    `${MODE_CONFIG[mode].label} · ${categoryLabel} · ${wordCount} words ${arrow}`;
+  modeToggle.setAttribute("aria-expanded", String(!optionsPanel.hidden));
+}
+
+function toggleOptionsPanel() {
+  optionsPanel.hidden = !optionsPanel.hidden;
+  updateModeToggle();
+}
+
 function updateOptionGroups() {
   if (categoryOptions.dataset.mode !== mode) buildCategoryOptions();
   updateOptionGroup(modeOptions, mode);
   updateOptionGroup(categoryOptions, categories[mode]);
   updateOptionGroup(countOptions, wordCount);
+  updateModeToggle();
 }
 
 function buildOptions() {
@@ -752,6 +773,7 @@ inputElement.addEventListener("input", () => {
 restartButton.addEventListener("click", () => startGame());
 fontButton.addEventListener("click", changeFont);
 themeButton.addEventListener("click", toggleTheme);
+modeToggle.addEventListener("click", toggleOptionsPanel);
 
 // Clicking empty page space returns focus to the typing input,
 // but never steals it from a button or other control the user activated.

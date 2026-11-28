@@ -70,19 +70,30 @@
         <div id="wpm" class="scoreRow" tabindex="0"></div>
       </div>
 
-      <div class="options">
-        <span>Mode:</span>
-        <div id="modeOptions" class="optionButtons" role="group" aria-label="Word mode"></div>
-      </div>
+      <div class="modeMenu">
+        <button
+          id="modeToggle"
+          class="modeToggle"
+          aria-expanded="false"
+          aria-controls="optionsPanel"
+        ></button>
 
-      <div class="options">
-        <span>Category:</span>
-        <div id="categoryOptions" class="optionButtons" role="group" aria-label="Category"></div>
-      </div>
+        <div id="optionsPanel" class="optionsPanel" hidden>
+          <div class="options">
+            <span>Mode:</span>
+            <div id="modeOptions" class="optionButtons" role="group" aria-label="Word mode"></div>
+          </div>
 
-      <div class="options">
-        <span>Words:</span>
-        <div id="countOptions" class="optionButtons" role="group" aria-label="Number of words"></div>
+          <div class="options">
+            <span>Category:</span>
+            <div id="categoryOptions" class="optionButtons" role="group" aria-label="Category"></div>
+          </div>
+
+          <div class="options">
+            <span>Words:</span>
+            <div id="countOptions" class="optionButtons" role="group" aria-label="Number of words"></div>
+          </div>
+        </div>
       </div>
 
       <div class="buttons">

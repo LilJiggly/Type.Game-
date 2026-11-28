@@ -436,6 +436,40 @@ button {
   border-color: var(--muted);
 }
 
+/* Collapsed mode summary; click it to show the mode, category and word options */
+.modeMenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+.modeToggle {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+.modeToggle:hover {
+  border-color: var(--accent);
+}
+
+.optionsPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+}
+
+.optionsPanel[hidden] {
+  display: none;
+}
+
 /* Word count picker: no background, underline on the selected one */
 .optionButtons button {
   padding: 0.25rem 0.5rem;

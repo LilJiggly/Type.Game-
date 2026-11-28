@@ -1,5 +1,5 @@
 // ---------- Config ----------
-// Word sets. Letters a-z only, 9 letters max, so every word fits on screen.
+// Word sets. Letters a-z only, 3-9 letters, so every word fits on screen.
 const WORD_SETS = {
   classic: [
     "apple", "river", "stone", "planet", "tiger", "shadow", "rocket", "forest",
@@ -10,7 +10,43 @@ const WORD_SETS = {
     "mountain", "needle", "orchard", "pebble", "pepper", "pillow", "puzzle",
     "quartz", "rabbit", "ribbon", "saddle", "spider", "sunset", "temple",
     "tunnel", "valley", "velvet", "violin", "walnut", "whisper", "willow",
-    "winter", "wizard", "zephyr",
+    "winter", "wizard", "zephyr", "cat", "dog", "sun", "moon", "star", "tree",
+    "fish", "bird", "frog", "duck", "bear", "wolf", "lion", "deer", "rain",
+    "snow", "wind", "fire", "wave", "rock", "sand", "leaf", "rose", "book",
+    "door", "lamp", "chair", "table", "bread", "cake", "milk", "rice", "soup",
+    "salt", "farm", "road", "boat", "ship", "bike", "park", "town", "home",
+    "hand", "foot", "nose", "eyes", "smile", "happy", "green", "brown",
+    "black", "white", "pink", "fruit", "grape", "lemon", "peach", "mango",
+    "melon", "berry", "honey", "sugar", "candy", "pizza", "tooth", "heart",
+    "brain", "dream", "night", "light", "sleep", "sweet", "music", "dance",
+    "water", "earth", "plant", "beach", "horse", "mouse", "snake", "whale",
+    "shark", "eagle", "zebra", "panda", "koala", "camel", "sheep", "goose",
+    "blanket", "bottle", "bucket", "button", "cactus", "camera", "carpet",
+    "circus", "cookie", "copper", "corner", "dinner", "doctor", "dollar",
+    "engine", "farmer", "finger", "flower", "friend", "garage", "ginger",
+    "guitar", "hammer", "helmet", "jacket", "ladder", "lizard", "magnet",
+    "market", "monkey", "muffin", "orange", "palace", "parrot", "pencil",
+    "pirate", "pocket", "safari", "school", "spirit", "spring", "summer",
+    "tablet", "ticket", "tomato", "tractor", "turtle", "wallet", "yellow",
+    "zipper", "bridge", "balloon", "blossom", "cabbage", "captain", "chicken",
+    "cushion", "diamond", "dolphin", "factory", "fortune", "giraffe",
+    "harvest", "kitchen", "library", "machine", "mystery", "octopus",
+    "penguin", "picture", "pumpkin", "rainbow", "shelter", "soldier",
+    "sunrise", "teacher", "tourist", "village", "volcano", "warrior",
+    "weather", "whistle", "elephant", "umbrella", "notebook", "butterfly",
+    "adventure", "beautiful", "chocolate", "dinosaur", "education",
+    "fireplace", "furniture", "hospital", "internet", "keyboard", "landscape",
+    "lightning", "medicine", "midnight", "mushroom", "necklace", "orchestra",
+    "painting", "passport", "pineapple", "sandwich", "scissors", "shoulder",
+    "skeleton", "snowball", "spaceship", "squirrel", "strength", "sunshine",
+    "telephone", "tomorrow", "treasure", "triangle", "universe", "vacation",
+    "waterfall", "wonderful", "yesterday", "backpack", "bathroom", "blizzard",
+    "bracelet", "building", "campfire", "daughter", "daylight", "football",
+    "gathering", "hurricane", "kangaroo", "labyrinth", "lollipop", "marathon",
+    "memories", "mosquito", "nightmare", "pancakes", "paradise", "pendulum",
+    "platypus", "porcupine", "questions", "rectangle", "sailboat", "scarecrow",
+    "seashell", "snowflake", "starfish", "stopwatch", "tangerine", "tortoise",
+    "vineyard", "wildlife", "windmill", "wireless",
   ],
   pokemon: [
     "pikachu", "charizard", "bulbasaur", "squirtle", "eevee", "snorlax",
@@ -82,21 +118,121 @@ const WORD_SETS = {
     "azalea", "goldenrod", "ecruteak", "olivine", "cianwood", "mahogany",
     "newbark",
   ],
+  javascript: [
+    "const", "let", "var", "function", "return", "else", "for", "while",
+    "switch", "case", "break", "continue", "class", "extends", "super", "this",
+    "new", "typeof", "async", "await", "promise", "import", "export",
+    "default", "try", "catch", "finally", "throw", "null", "undefined", "true",
+    "false", "array", "object", "string", "number", "boolean", "symbol", "map",
+    "filter", "reduce", "foreach", "push", "pop", "shift", "unshift", "slice",
+    "splice", "join", "split", "concat", "includes", "indexof", "find", "some",
+    "every", "sort", "reverse", "json", "parse", "stringify", "fetch",
+    "console", "log", "window", "document", "event", "listener", "callback",
+    "closure", "scope", "hoisting", "prototype", "module", "require", "arrow",
+    "spread", "rest", "generator", "iterator", "yield", "getter", "setter",
+    "static", "interval", "timeout", "regex", "template", "literal",
+    "bubbling", "dataset",
+  ],
+  htmlcss: [
+    "html", "head", "body", "div", "span", "section", "article", "header",
+    "footer", "nav", "main", "aside", "form", "input", "button", "label",
+    "select", "option", "textarea", "table", "thead", "tbody", "row", "cell",
+    "image", "video", "audio", "canvas", "iframe", "link", "meta", "script",
+    "style", "class", "href", "src", "alt", "title", "flex", "grid", "block",
+    "inline", "margin", "padding", "border", "outline", "color", "opacity",
+    "display", "position", "absolute", "relative", "fixed", "sticky",
+    "overflow", "hover", "focus", "active", "before", "after", "content",
+    "transform", "rotate", "scale", "translate", "animation", "keyframes",
+    "gradient", "shadow", "radius", "font", "weight", "height", "width",
+    "media", "query", "viewport", "selector", "pseudo", "inherit", "initial",
+    "important", "cursor", "wrap", "align", "justify", "center", "stretch",
+    "baseline", "gap", "columns", "repeat", "minmax", "ellipsis", "uppercase",
+    "lowercase", "underline", "doctype", "favicon", "semantic",
+  ],
+  general: [
+    "git", "commit", "push", "pull", "branch", "merge", "rebase", "clone",
+    "fork", "stash", "remote", "origin", "main", "bug", "debug", "compile",
+    "deploy", "server", "client", "api", "request", "response", "database",
+    "query", "index", "schema", "table", "cache", "token", "session", "cookie",
+    "hash", "encrypt", "login", "logout", "router", "route", "endpoint",
+    "docker", "container", "kernel", "thread", "process", "stack", "queue",
+    "heap", "tree", "graph", "node", "binary", "integer", "float", "string",
+    "loop", "recursion", "algorithm", "variable", "constant", "function",
+    "method", "object", "parameter", "argument", "syntax", "runtime",
+    "library", "package", "framework", "module", "test", "unit", "mock",
+    "lint", "format", "compiler", "terminal", "software", "hardware",
+    "frontend", "backend", "fullstack", "devops", "agile", "sprint", "scrum",
+    "ticket", "review", "release", "version", "patch", "hotfix", "pipeline",
+    "build", "script", "shell", "linux", "python", "java", "rust", "golang",
+    "swift", "kotlin", "ruby", "sql", "nosql", "redis", "json", "yaml",
+    "markdown", "regex", "cloud",
+  ],
 };
 
-// Pokemon mode categories ("all" mixes every set except classic)
-const POKEMON_CATEGORIES = [
-  { value: "all", label: "All" },
-  { value: "pokemon", label: "Pokémon" },
-  { value: "trainers", label: "Trainers" },
-  { value: "items", label: "Items" },
-  { value: "moves", label: "Moves" },
-  { value: "places", label: "Places" },
-];
-const MODES = [
-  { value: "classic", label: "Classic" },
-  { value: "pokemon", label: "Pokémon" },
-];
+// Classic difficulty = word length
+const CLASSIC_TIERS = {
+  easy: { min: 3, max: 5 },
+  medium: { min: 6, max: 7 },
+  hard: { min: 8, max: 9 },
+};
+
+// Every mode has categories. "all" mixes the mode's sets.
+const MODE_CONFIG = {
+  classic: {
+    label: "Classic",
+    categories: [
+      { value: "all", label: "All" },
+      { value: "easy", label: "Easy", title: "3-5 letters" },
+      { value: "medium", label: "Medium", title: "6-7 letters" },
+      { value: "hard", label: "Hard", title: "8-9 letters" },
+    ],
+    pool(category) {
+      const tier = CLASSIC_TIERS[category];
+      if (!tier) return WORD_SETS.classic;
+      return WORD_SETS.classic.filter((w) => w.length >= tier.min && w.length <= tier.max);
+    },
+  },
+  pokemon: {
+    label: "Pokémon",
+    categories: [
+      { value: "all", label: "All" },
+      { value: "pokemon", label: "Pokémon" },
+      { value: "trainers", label: "Trainers" },
+      { value: "items", label: "Items" },
+      { value: "moves", label: "Moves" },
+      { value: "places", label: "Places" },
+    ],
+    pool(category) {
+      if (category !== "all") return WORD_SETS[category];
+      return unique(["pokemon", "trainers", "items", "moves", "places"].flatMap((k) => WORD_SETS[k]));
+    },
+  },
+  code: {
+    label: "Code",
+    categories: [
+      { value: "all", label: "All" },
+      { value: "javascript", label: "JavaScript" },
+      { value: "htmlcss", label: "HTML & CSS" },
+      { value: "general", label: "General" },
+    ],
+    pool(category) {
+      if (category !== "all") return WORD_SETS[category];
+      return unique(["javascript", "htmlcss", "general"].flatMap((k) => WORD_SETS[k]));
+    },
+  },
+};
+const MODES = Object.entries(MODE_CONFIG).map(([value, config]) => ({
+  value,
+  label: config.label,
+}));
+
+// What the game starts with (and what a first-time visitor sees)
+const DEFAULT_MODE = "classic";
+const DEFAULT_CATEGORY = "all";
+
+function unique(list) {
+  return [...new Set(list)];
+}
 const WORD_COUNT_OPTIONS = [10, 20, 30, 50];
 const DEFAULT_WORD_COUNT = 10;
 const VISIBLE_WORDS = 3;
@@ -132,7 +268,6 @@ const scoreContainer = document.getElementById("scoreContainer");
 const hintElement = document.getElementById("hint");
 const countOptions = document.getElementById("countOptions");
 const modeOptions = document.getElementById("modeOptions");
-const categoryRow = document.getElementById("categoryRow");
 const categoryOptions = document.getElementById("categoryOptions");
 const fontButton = document.getElementById("fontButton");
 const themeButton = document.getElementById("themeButton");
@@ -140,8 +275,9 @@ const restartButton = document.getElementById("restartButton");
 
 // ---------- State ----------
 let wordCount = DEFAULT_WORD_COUNT;
-let mode = "classic";
-let category = "all";
+let mode = DEFAULT_MODE;
+// each mode remembers its own category
+const categories = { classic: DEFAULT_CATEGORY, pokemon: DEFAULT_CATEGORY, code: DEFAULT_CATEGORY };
 let gameWords = [];
 let nextToRender = 0;
 let currentIndex = 0;
@@ -163,16 +299,7 @@ function tierBonus(value, tiers, compare) {
 }
 
 function currentPool() {
-  if (mode === "classic") return WORD_SETS.classic;
-  if (category !== "all") return WORD_SETS[category];
-  const mixed = [
-    ...WORD_SETS.pokemon,
-    ...WORD_SETS.trainers,
-    ...WORD_SETS.items,
-    ...WORD_SETS.moves,
-    ...WORD_SETS.places,
-  ];
-  return [...new Set(mixed)];
+  return MODE_CONFIG[mode].pool(categories[mode]);
 }
 
 // Picks `count` words; if a set has fewer words than that, it is reshuffled
@@ -198,11 +325,12 @@ function shuffle(list) {
   return copy;
 }
 
-// Classic keeps the original key so earlier best scores still count
+// Classic "All" keeps the original key so earlier best scores still count
 function bestKey() {
-  return mode === "classic"
+  const category = categories[mode];
+  return mode === DEFAULT_MODE && category === DEFAULT_CATEGORY
     ? `typingGameBest_${wordCount}`
-    : `typingGameBest_pokemon_${category}_${wordCount}`;
+    : `typingGameBest_${mode}_${category}_${wordCount}`;
 }
 
 function loadBest() {
@@ -496,6 +624,7 @@ function buildOptionGroup(groupElement, options, onSelect) {
     button.textContent = option.label;
     button.dataset.value = option.value;
     if (option.ariaLabel) button.setAttribute("aria-label", option.ariaLabel);
+    if (option.title) button.title = option.title;
     button.addEventListener("click", () => {
       onSelect(option.value);
       updateOptionGroups();
@@ -515,19 +644,25 @@ function updateOptionGroup(groupElement, selectedValue) {
   });
 }
 
+// The category buttons depend on the mode, so they are rebuilt when the mode changes
+function buildCategoryOptions() {
+  categoryOptions.innerHTML = "";
+  categoryOptions.dataset.mode = mode;
+  categoryOptions.setAttribute("aria-label", `${MODE_CONFIG[mode].label} category`);
+  buildOptionGroup(categoryOptions, MODE_CONFIG[mode].categories, (value) => {
+    categories[mode] = value;
+  });
+}
+
 function updateOptionGroups() {
+  if (categoryOptions.dataset.mode !== mode) buildCategoryOptions();
   updateOptionGroup(modeOptions, mode);
-  updateOptionGroup(categoryOptions, category);
+  updateOptionGroup(categoryOptions, categories[mode]);
   updateOptionGroup(countOptions, wordCount);
-  // the category row only matters in Pokemon mode; it keeps its space so nothing jumps
-  const isPokemon = mode === "pokemon";
-  categoryRow.classList.toggle("placeholder", !isPokemon);
-  categoryRow.inert = !isPokemon;
 }
 
 function buildOptions() {
   buildOptionGroup(modeOptions, MODES, (value) => (mode = value));
-  buildOptionGroup(categoryOptions, POKEMON_CATEGORIES, (value) => (category = value));
   buildOptionGroup(
     countOptions,
     WORD_COUNT_OPTIONS.map((count) => ({
@@ -542,7 +677,7 @@ function buildOptions() {
 
 function saveSettings() {
   try {
-    localStorage.setItem("typingGameSettings", JSON.stringify({ mode, category, wordCount }));
+    localStorage.setItem("typingGameSettings", JSON.stringify({ mode, categories, wordCount }));
   } catch {
     // localStorage unavailable, settings just won't be remembered
   }
@@ -552,9 +687,14 @@ function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem("typingGameSettings"));
     if (!saved) return;
-    if (MODES.some((m) => m.value === saved.mode)) mode = saved.mode;
-    if (POKEMON_CATEGORIES.some((c) => c.value === saved.category)) category = saved.category;
+    if (MODE_CONFIG[saved.mode]) mode = saved.mode;
     if (WORD_COUNT_OPTIONS.includes(saved.wordCount)) wordCount = saved.wordCount;
+    // newer format: one category per mode; older format: a single category for Pokemon
+    const savedCategories = saved.categories || { pokemon: saved.category };
+    Object.keys(MODE_CONFIG).forEach((key) => {
+      const valid = MODE_CONFIG[key].categories.some((c) => c.value === savedCategories[key]);
+      if (valid) categories[key] = savedCategories[key];
+    });
   } catch {
     // ignore unreadable saved settings
   }

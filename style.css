@@ -465,11 +465,6 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
-/* Keeps the row's space (no layout jump) while hiding it from view and from Tab */
-.options.placeholder {
-  visibility: hidden;
-}
-
 .hidden {
   display: none !important;
 }

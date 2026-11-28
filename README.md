@@ -5,7 +5,10 @@ A small browser typing game built with vanilla HTML, CSS and JavaScript (no depe
 ## Features
 
 - Choose 10, 20, 30 or 50 words per game
-- Two word modes: Classic (everyday words) and Pokémon, with categories for Pokémon, Trainers, Items, Moves and Places (or all mixed)
+- Three word modes, each with categories:
+  - Classic (default): All, or Easy / Medium / Hard by word length
+  - Pokémon: Pokémon, Trainers, Items, Moves, Places, or all mixed
+  - Code: JavaScript, HTML & CSS, General, or all mixed
 - Live caret, wrong letters shown in place, and a shake on mistakes
 - Score breakdown with tooltips explaining each bonus, plus accuracy and WPM
 - Best score saved per mode, category and word count (localStorage)
